@@ -13,6 +13,7 @@ real shared drives:
 | CE-GN-001 crew notes                   | mojibake, broken table/figure references, personal  |
 |                                        | contact details, blank page, effective 2019 (stale) |
 | field_notes_scan.pdf                   | no document id or revision                          |
+| CE-GN-002 switching checklist          | file name and document id disagree (CE-GN-020)      |
 
     python -m ragdq.synth.generate_corpus --out data/inbox
 """
@@ -120,6 +121,19 @@ def _degraded_scan(path: Path, seed: int = 11) -> None:
     tmp.unlink()
 
 
+def _mislabeled(path: Path) -> None:
+    doc = SimpleDocTemplate(str(path), pagesize=LETTER, title="CE-GN-020 Rev A")
+    doc.build(
+        [
+            _p(UTILITY, H1),
+            _p("CE-GN-020: Pad-Mount Switching Checklist", H1),
+            _p("Revision A. Effective 2025-08-01.", BODY),
+            _p("1 Checklist", H1),
+            _p("Confirm the switching order is approved. Verify the load-break switch positions before operating.", BODY),
+        ]
+    )
+
+
 def _no_metadata(path: Path) -> None:
     doc = SimpleDocTemplate(str(path), pagesize=LETTER)
     doc.build(
@@ -140,6 +154,7 @@ def generate_corpus(out: Path) -> list[Path]:
         "CE-GN-001_RevA_crew_notes.pdf": _crew_notes,
         "CE-FS-051_RevB_cutout_checklist_SCANNED.pdf": _degraded_scan,
         "field_notes_scan.pdf": _no_metadata,
+        "CE-GN-002_RevA_switching_checklist.pdf": _mislabeled,
     }
     for name, build in extra.items():
         build(out / name)

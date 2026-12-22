@@ -58,7 +58,7 @@ Every threshold is configurable through environment variables (see `.env.example
 
 ## Sample document drop
 
-`python -m ragdq.cli generate` writes nine PDFs that look like a real shared drive: three clean manuals from a fictional utility ("Contoso Energy"), plus files carrying one or more of the defects above. The expected outcome of each file is covered by the tests.
+`python -m ragdq.cli generate` writes ten PDFs that look like a real shared drive: three clean manuals from a fictional utility ("Contoso Energy"), plus files carrying one or more of the defects above. The expected outcome of each file is covered by the tests.
 
 ![conflicts](docs/images/conflicts.png)
 
@@ -68,11 +68,13 @@ From `python -m ragdq.cli run --as-of 2026-12-01`:
 
 | | |
 |---|---|
-| Source files | 9 → 5 published, 2 quarantined, 1 duplicate, 1 superseded |
-| Issues | 5 critical, 9 warning, 1 info, across 11 checks |
-| Chunks | 64 published, 2 held (the conflicting 500 kVA fuse rows) |
-| Second run, same inbox | 9 unchanged, 0 files re-extracted |
+| Source files | 10 → 6 published, 2 quarantined, 1 duplicate, 1 superseded |
+| Issues | 5 critical, 10 warning, 1 info, across 11 checks |
+| Chunks | 65 published, 2 held (the conflicting 500 kVA fuse rows) |
+| Second run, same inbox | 10 unchanged, 0 files re-extracted |
 | Contradicting card deleted | conflict clears, the held row is published again, 5 chunks withdrawn |
+
+OCR-derived findings on the degraded scan can vary slightly between Tesseract versions.
 
 ## Quick start
 

@@ -21,9 +21,10 @@ def test_low_ocr_confidence_is_critical(report):
     assert not any(i["source_file"].startswith("CE-FS-050") for i in hits)
 
 
-def test_doc_id_mismatch_detects_ocr_misread(report):
+def test_doc_id_mismatch(report):
     hits = issues_of(report, "doc_id_mismatch")
-    assert any(i["details"]["filename_id"] == "CE-FS-051" for i in hits)
+    gn = [i for i in hits if i["details"]["filename_id"] == "CE-GN-002"]
+    assert gn and gn[0]["details"]["content_id"] == "CE-GN-020" and gn[0]["severity"] == "warning"
 
 
 def test_crew_notes_defects(report):

@@ -15,6 +15,7 @@ def test_decisions(report):
     assert status["CE-SR-210_RevA_copy_from_sharepoint.pdf"] == "duplicate"
     assert status["CE-FS-051_RevB_cutout_checklist_SCANNED.pdf"] == "quarantined"
     assert status["field_notes_scan.pdf"] == "quarantined"
+    assert status["CE-GN-002_RevA_switching_checklist.pdf"] == "published"
 
 
 def test_conflicting_rows_are_held_from_both_documents(report):
@@ -29,7 +30,7 @@ def test_published_set_is_clean(settings, report):
     text = " ".join(r["content"] for r in rows)
     assert "jordan.avery@" not in text and "214-555-0142" not in text
     assert "[REDACTED_EMAIL]" in text and "[REDACTED_PHONE]" in text
-    assert {r["doc_id"] for r in rows} == {"CE-DT-100", "CE-FS-050", "CE-GN-001", "CE-QR-105", "CE-SR-210"}
+    assert {r["doc_id"] for r in rows} == {"CE-DT-100", "CE-FS-050", "CE-GN-001", "CE-GN-020", "CE-QR-105", "CE-SR-210"}
     assert all(r["revision"] != "B" for r in rows if r["doc_id"] == "CE-DT-100")
     held = {c for d in report["decisions"].values() for c in d["held_chunks"]}
     assert not held & {r["chunk_id"] for r in rows}
@@ -42,7 +43,7 @@ def test_scores(report):
 
 
 def test_lineage_and_report_files(settings, report):
-    assert len(report["lineage"]) == 9
+    assert len(report["lineage"]) == 10
     assert (settings.runs_dir / "latest.html").read_text().count(report["run_id"]) >= 1
     md = to_markdown(report)
     assert "conflicting_values" in md and md.startswith("## Quality report")
@@ -50,14 +51,14 @@ def test_lineage_and_report_files(settings, report):
 
 def test_incremental_run_reuses_cache(fresh_settings, monkeypatch):
     first = pipeline.run(fresh_settings)
-    assert len(first["reconciliation"]["added"]) == 9
+    assert len(first["reconciliation"]["added"]) == 10
 
     def boom(*a, **k):
         raise AssertionError("unchanged files must not be re-extracted")
 
     monkeypatch.setattr(pipeline, "chunk_document", boom)
     second = pipeline.run(fresh_settings)
-    assert len(second["reconciliation"]["unchanged"]) == 9
+    assert len(second["reconciliation"]["unchanged"]) == 10
     assert second["summary"]["published_chunks"] == first["summary"]["published_chunks"]
 
 
