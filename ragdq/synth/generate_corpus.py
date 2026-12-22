@@ -129,7 +129,10 @@ def _mislabeled(path: Path) -> None:
             _p("CE-GN-020: Pad-Mount Switching Checklist", H1),
             _p("Revision A. Effective 2025-08-01.", BODY),
             _p("1 Checklist", H1),
-            _p("Confirm the switching order is approved. Verify the load-break switch positions before operating.", BODY),
+            _p(
+                "Confirm the switching order is approved. Verify the load-break switch positions before operating.",
+                BODY,
+            ),
         ]
     )
 
